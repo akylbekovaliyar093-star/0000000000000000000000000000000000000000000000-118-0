@@ -6,25 +6,21 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
 /**
  * Occasionally leaves a small, unexplained ruin somewhere the player is not looking.
  * It only places blocks in empty space and never replaces existing terrain.
  */
-@Mod.EventBusSubscriber(modid = The118Zero.MOD_ID)
 public final class WorldWhispers {
     private WorldWhispers() {
     }
 
-    @SubscribeEvent
-    public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
-        if (event.phase != TickEvent.Phase.END) {
-            return;
-        }
+    public static void register() {
+        TickEvent.PlayerTickEvent.Post.BUS.addListener(WorldWhispers::onPlayerTick);
+    }
 
-        Player player = event.player;
+    private static void onPlayerTick(TickEvent.PlayerTickEvent.Post event) {
+        Player player = event.player();
         if (player.level().isClientSide() || player.tickCount % 2400 != 0) {
             return;
         }
@@ -73,13 +69,11 @@ public final class WorldWhispers {
     private static void buildQuietRuin(ServerLevel level, BlockPos center) {
         for (int x = -1; x <= 1; x++) {
             for (int z = -1; z <= 1; z++) {
-                boolean doorway = x == 0 && z == -1;
-                if (doorway) {
+                if (x == 0 && z == -1) {
                     continue;
                 }
 
-                boolean wall = Math.abs(x) == 1 || Math.abs(z) == 1;
-                if (!wall) {
+                if (Math.abs(x) != 1 && Math.abs(z) != 1) {
                     continue;
                 }
 
