@@ -12,6 +12,7 @@ public final class The118Zero {
     public static final String MOD_ID = "the118zero";
 
     public The118Zero(FMLJavaModLoadingContext context) {
-        // Mod initialization entry point.
+        // Register gameplay event listeners.
+        WorldWhispers.register();
     }
 }
