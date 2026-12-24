@@ -62,8 +62,7 @@ public final class WorldWhispers {
     }
 
     private static boolean isAreaLoaded(ServerLevel level, BlockPos center, int radius) {
-        int checkY = Math.max(level.getMinBuildHeight(),
-                Math.min(level.getMaxBuildHeight() - 1, center.getY()));
+        int checkY = center.getY();
         for (int x = -radius; x <= radius; x++) {
             for (int z = -radius; z <= radius; z++) {
                 if (!level.hasChunkAt(new BlockPos(center.getX() + x, checkY, center.getZ() + z))) {
@@ -76,8 +75,8 @@ public final class WorldWhispers {
 
     private static void createPit(ServerLevel level, BlockPos center) {
         // A 3x3 shaft clears every block from Y=-63 through Y=300.
-        int minY = Math.max(-63, level.getMinBuildHeight());
-        int maxY = Math.min(300, level.getMaxBuildHeight() - 1);
+        int minY = -63;
+        int maxY = 300;
         for (int x = -1; x <= 1; x++) {
             for (int z = -1; z <= 1; z++) {
                 for (int y = minY; y <= maxY; y++) {
@@ -91,8 +90,7 @@ public final class WorldWhispers {
     private static void createTunnel(ServerLevel level, BlockPos center, Player player) {
         Direction[] directions = {Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST};
         Direction direction = directions[player.getRandom().nextInt(directions.length)];
-        int baseY = Math.max(level.getMinBuildHeight() + 2,
-                Math.min(level.getMaxBuildHeight() - 4, player.blockPosition().getY() - 8));
+        int baseY = Math.max(-62, Math.min(316, player.blockPosition().getY() - 8));
 
         // A 12-block-long tunnel with a 3x3 interior.
         for (int step = 0; step < 12; step++) {
